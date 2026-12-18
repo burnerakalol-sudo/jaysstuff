@@ -1,359 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Jays Stuff | Math</title>
-  <link href="images/jays-stuff-icon.png" id="siteFavicon" rel="icon" type="image/png">
-  <link href="images/jays-stuff-icon.png" rel="shortcut icon">
-  <link href="images/jays-stuff-icon.png" rel="apple-touch-icon">
-  <meta content="#9b6311" name="theme-color">
-  <meta content="Jays Stuff" property="og:site_name">
-  <meta content="Jays Stuff | 400+ Unblocked Games & Lessons" property="og:title">
-  <meta
-    content="Access hundreds of unblocked games, educational tools, and math lessons. The ultimate hub for students!"
-    property="og:description">
-  <meta content="website" property="og:type">
-  <meta
-    content="images/jay-logo.svg"
-    property="og:image">
-  <meta content="1200" property="og:image:width">
-  <meta content="630" property="og:image:height">
-  <meta content="Jays Stuff - Unblocked Games & Educational Resources" property="og:image:alt">
-  <meta content="en_US" property="og:locale">
-  <meta content="summary_large_image" name="twitter:card">
-  <meta content="Jays Stuff | 400+ Unblocked Games" name="twitter:title">
-  <meta content="The best collection of unblocked games and educational resources for students."
-    name="twitter:description">
-  <meta
-    content="images/jay-logo.svg"
-    name="twitter:image">
-  <meta content="Jays Stuff Banner" name="twitter:image:alt">
-  <meta
-    content="Jays Stuff - Access hundreds of unblocked games, math lessons, and educational resources. Perfect for students looking for fun learning tools."
-    name="description">
-  <meta content="unblocked games, tutoring, math help, educational games, student resources, online learning"
-    name="keywords">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-  <style>
-    .popup-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; display: none; align-items: center; justify-content: center; font-family: 'Courier New', monospace; }
-    .popup-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
-    .popup-container { position: relative; width: min(450px, 90%); z-index: 100000; animation: popupSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.2); }
-    .popup-content { background: linear-gradient(145deg, rgba(16, 16, 16, 0.95), rgba(8, 8, 8, 0.98)); border: 2px solid var(--primary-orange); border-radius: 18px; padding: 0; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(var(--primary-orange-rgb), 0.4); overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .popup-header { display: flex; align-items: center; padding: 18px 20px; border-bottom: 1px solid rgba(var(--primary-orange-rgb), 0.3); position: relative; }
-    .popup-title { color: var(--primary-orange); letter-spacing: 2px; font-size: 1.35rem; flex: 0 1 auto; text-align: center; text-shadow: 0 0 10px rgba(var(--primary-orange-rgb), 0.5); margin: 0 auto; }
-    .popup-body { padding: 22px 20px; color: var(--light-text); font-size: 1rem; line-height: 1.6; }
-    .popup-highlight { color: var(--primary-orange); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 8px rgba(var(--primary-orange-rgb), 0.5); }
-    .popup-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--primary-orange-rgb), 0.4), transparent); margin: 18px 0; }
-    .popup-discord-text { color: var(--gray-text); margin-bottom: 15px; }
-    .popup-discord-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 14px 18px; background: rgba(70, 81, 194, 0.15); border: 2px solid #4651c2; border-radius: 12px; color: #fff; font-size: 1rem; font-weight: bold; letter-spacing: 0.5px; text-decoration: none; transition: all 0.3s ease; cursor: none !important; margin: 8px 0; box-sizing: border-box; }
-    .popup-discord-btn i { font-size: 1.4rem; color: #4651c2; filter: drop-shadow(0 0 5px rgba(70, 81, 194, 0.5)); }
-    .popup-discord-btn:hover { background: rgba(70, 81, 194, 0.25); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(70, 81, 194, 0.3); border-color: #6169c4; }
-    .popup-live-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 14px 18px; background: rgba(var(--primary-orange-rgb), 0.15); border: 2px solid var(--primary-orange); border-radius: 12px; color: var(--primary-orange); font-size: 1rem; font-weight: bold; letter-spacing: 0.5px; text-decoration: none; transition: all 0.3s ease; cursor: none !important; margin: 8px 0; box-sizing: border-box; }
-    .popup-live-btn i { font-size: 1.4rem; color: var(--primary-orange); filter: drop-shadow(0 0 5px rgba(var(--primary-orange-rgb), 0.5)); }
-    .popup-live-btn:hover { background: rgba(var(--primary-orange-rgb), 0.25); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(var(--primary-orange-rgb), 0.3); border-color: var(--accent-orange); }
-    .popup-footer { padding: 15px 20px 20px; text-align: center; }
-    .popup-continue-btn { background: rgba(var(--primary-orange-rgb), 0.1); border: 1px solid var(--primary-orange); border-radius: 50px; padding: 12px 24px; color: var(--primary-orange); font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px; cursor: none !important; transition: all 0.3s ease; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .popup-continue-btn i { transition: transform 0.3s ease; }
-    .popup-continue-btn:hover { background: rgba(var(--primary-orange-rgb), 0.2); box-shadow: 0 0 20px rgba(var(--primary-orange-rgb), 0.3); }
-    .popup-continue-btn:hover i { transform: translateX(5px); }
-    @keyframes popupSlideIn { 0% { opacity: 0; transform: scale(0.9) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @media (max-width: 480px) { .popup-header { padding: 15px; } .popup-title { font-size: 1.15rem; } .popup-body { padding: 18px 15px; font-size: 0.95rem; } .popup-discord-btn, .popup-live-btn { padding: 12px; font-size: 0.9rem; } }
-  </style>
-<link rel="stylesheet" href="css/music-player.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service | Jays Stuff</title>
+  <link rel="icon" href="../cuh.png">
+  <link rel="stylesheet" href="../css/legal.css">
 </head>
-
 <body>
-  <div id="staticPopup" class="popup-modal">
-    <div class="popup-overlay"></div>
-    <div class="popup-container">
-      <div class="popup-content">
-        <div class="popup-header">
-          <h2 class="popup-title">JAY'S TUTORING HUB STATIC</h2>
-        </div>
-        <div class="popup-body">
-          <p>Welcome to <span class="popup-highlight">Jays Stuff</span>. Explore the lessons and games in this static version.</p>
-        </div>
-        <div class="popup-footer">
-          <button class="popup-continue-btn" onclick="closeStaticPopup()">
-            Continue to this version <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="site-startup-loader" id="siteStartupLoader" aria-hidden="false">
-    <iframe class="site-startup-loader-frame" src="single.html" title="Loading Jays Stuff"></iframe>
-  </div>
-  <div id="custom-scrollbar">
-    <div id="custom-scrollbar-track">
-      <div id="custom-scrollbar-thumb"></div>
-    </div>
-  </div>
-  <div id="custom-cursor"></div>
-  <div id="background-root">
-    <div id="starfield-layer"></div>
-    <canvas id="matrix-bg"></canvas>
-    <div id="paths-layer"></div>
-    <div id="background-glow"></div>
-    <div id="background-vignette"></div>
-  </div>
-  <div class="container" id="main-container">
-    <header>
-      <div class="top-bar">
-        <div class="logo-container" onclick="switchTab('lessons')" role="button" tabindex="0"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('lessons');}">
-          <img alt="Jays Stuff" class="logo"
-            src="images/jay-logo.svg">
-        </div>
-        <div class="top-nav-actions">
-          <div class="nav-tabs">
-            <div class="nav-tab active" id="lessonsTab" onclick="switchTab('lessons')">LESSONS</div>
-            <div class="nav-tab" id="settingsTab" onclick="switchTab('settings')">SETTINGS</div>
-          </div>
-        </div>
-      </div>
-    </header>
-    <section id="home-section">
-      <div class="home-hero">
-        <div class="home-logo-wrap site-banner-wrap" id="homeLogoWrap"><img class="site-banner" src="images/jays-stuff-banner.png" alt="Jays Stuff banner"><div class="home-logo-shine" id="homeLogoShine"></div></div>
-        <p class="home-subtitle"><span id="typing-quote"></span><span class="cursor">|</span></p>
-      </div>
-    </section>
-    <section id="all-lessons">
-      <h2>ALL LESSONS</h2>
-      <div class="search-container">
-        <input class="search-box" id="searchInput" placeholder="Search lessons..." type="text">
-        <div class="search-icon"><i class="fas fa-search"></i></div>
-      </div>
-      <div class="search-stats" id="searchStats"></div>
-      <div class="sorter-section">
-        <div class="sorter-wrapper">
-          <select class="sort-select" id="sortSelect">
-            <option value="default">[NEWEST]</option>
-            <option value="alphabetical">[A - Z]</option>
-            <option value="reverse">[Z - A]</option>
-            <option value="random">[RANDOMIZED]</option>
-          </select>
-          <div class="custom-arrow">▼</div>
-        </div>
-      </div>
-      <div class="lessons-grid" id="allLessonsGrid"></div>
-    </section>
-    <section id="settings-section">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div class="modal-title"><i class="fas fa-cog"></i> Settings</div>
-        </div>
-        <div class="modal-body">
-          <div class="setting-item setting-item-wide setting-theme">
-            <div class="setting-label">
-              <i class="fas fa-palette"></i> Theme Color
-            </div>
-            <div class="setting-description">
-              Choose a preset theme or create a custom one
-            </div>
-            <div class="theme-preview">
-              <div class="theme-option active" data-theme="default" onclick="selectPresetTheme('default')"
-                title="Default Orange"></div>
-              <div class="theme-option" data-theme="rainbow" onclick="selectPresetTheme('rainbow')" title="Rainbow">
-              </div>
-              <div class="theme-option" data-theme="cyber-green" onclick="selectPresetTheme('cyber-green')"
-                title="Cyber Green"></div>
-              <div class="theme-option" data-theme="ice-blue" onclick="selectPresetTheme('ice-blue')" title="Ice Blue">
-              </div>
-              <div class="theme-option" data-theme="solarized" onclick="selectPresetTheme('solarized')"
-                title="Solarized">
-              </div>
-              <div class="theme-option" data-theme="purple-haze" onclick="selectPresetTheme('purple-haze')"
-                title="Purple Haze"></div>
-              <div class="theme-option" data-theme="custom" onclick="selectPresetTheme('custom')" title="Custom Color">
-                <i class="fas fa-plus"
-                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; z-index: 2;"></i>
-              </div>
-            </div>
-            <div class="color-input-container" id="customColorInput" style="display: none;">
-              <div class="color-preview" id="colorPreview"></div><input class="color-input" id="customHexInput"
-                maxlength="7" placeholder="#c27c15" type="text"> <button class="apply-btn"
-                onclick="applyCustomTheme()">Apply Color</button>
-            </div>
-          </div>
-          <div class="setting-item setting-item-wide setting-background">
-            <div class="setting-label">
-              <i class="fas fa-layer-group"></i> Background
-            </div>
-            <div class="setting-description">
-              Select the animated background style.
-            </div>
-            <div class="background-options" id="backgroundOptions">
-              <button class="background-option" data-background="matrix"
-                onclick="setBackgroundStyle('matrix')">Matrix</button>
-              <button class="background-option" data-background="topography"
-                onclick="setBackgroundStyle('topography')">Topagraphy</button>
-              <button class="background-option" data-background="constellation"
-                onclick="setBackgroundStyle('constellation')">Constellation</button>
-              <button class="background-option" data-background="starfield"
-                onclick="setBackgroundStyle('starfield')">Starfield</button>
-            </div>
-          </div>
-          <div class="setting-item setting-cursor">
-            <div class="setting-label">
-              <i class="fas fa-mouse-pointer"></i> Custom Cursor
-            </div>
-            <div class="setting-description">
-              Choose your cursor style.
-            </div>
-            <select class="text-input" id="cursorStyleSelect" onchange="setCursorStyle(this.value)">
-              <option value="default">Default</option>
-              <option value="ring">Ring</option>
-              <option value="dot">Dot</option>
-              <option value="square">Square</option>
-              <option value="crosshair">Crosshair</option>
-            </select>
-          </div>
-          <div class="setting-item setting-inactive">
-            <div class="setting-label">
-              <i class="fas fa-window-maximize"></i> Inactive Tab Title & Icon
-            </div>
-            <div class="setting-description">
-              Set what appears when this tab is inactive (title + favicon).
-            </div><input class="text-input" id="customTitle" placeholder="Inactive tab title..." type="text"
-              value="Home">
-            <input class="text-input" id="customFavicon" placeholder="Inactive favicon URL..." type="text"
-              value="images/jays-stuff-icon.png">
-            <div class="settings-button-row">
-              <button class="apply-btn" onclick="applyInactiveTabSettings()"><i class="fas fa-check"></i>
-                Apply Settings</button> <button class="apply-btn btn-danger" onclick="revertFavicon(this)"><i
-                  class="fas fa-undo"></i>
-                Revert</button>
-            </div>
-          </div>
-          <div class="setting-item setting-logo">
-            <div class="setting-label">
-              <i class="fas fa-image"></i> Site Logo
-            </div>
-            <div class="setting-description">
-              Upload a custom logo for the main page
-            </div>
-            <div class="file-upload-container">
-              <div class="logo-preview" id="logoPreview">
-                <img alt="Logo Preview" src="" style="display: none;"> <i class="fas fa-image"
-                  style="color: var(--gray-text); font-size: 1.5rem;"></i>
-              </div><label class="file-btn"><i class="fas fa-upload"></i> Choose Logo <input accept="image/*"
-                  class="file-input" id="logoUpload" onchange="handleLogoUpload(event)" type="file"></label>
-            </div><button class="apply-btn" onclick="revertLogo(this)" style="margin-top: 10px; width: 100%;"><i
-                class="fas fa-undo"></i> Revert to Default Logo</button>
-          </div>
-          <div class="setting-item setting-ads">
-            <div class="setting-label">
-              <i class="fas fa-ad"></i> Disable Ads
-            </div>
-            <div class="setting-description">
-              Ads are currently disabled site-wide. This toggle remains for compatibility only.
-            </div><label class="toggle-switch"><input id="adToggle" onchange="toggleAds(this.checked)" type="checkbox">
-              <span class="toggle-slider"></span></label>
-          </div>
-          <div class="setting-item setting-import">
-            <div class="setting-label">
-              <i class="fas fa-database"></i> Export/Import Site Data
-            </div>
-            <div class="setting-description">
-              Export or import complete site data: settings, favorites, local storage, session storage, and cookies.
-            </div>
-            <div class="settings-button-row" style="margin-top: 15px;">
-              <button class="apply-btn" onclick="exportSettings()"><i class="fas fa-download"></i>
-                Export Data</button> <button class="apply-btn" onclick="importSettings()"><i class="fas fa-upload"></i>
-                Import Data</button>
-            </div>
-            <div class="file-upload-container" id="importFileContainer" style="display: none; margin-top: 15px;">
-              <input accept=".json,application/json" class="file-input" id="settingsFileInput" type="file"> <label
-                class="file-btn" for="settingsFileInput" style="flex: 1;"><i class="fas fa-file-import"></i> Select
-                Settings File</label>
-            </div>
-            <div id="settingsImportStatus"
-              style="margin-top: 10px; color: var(--accent-orange); font-size: 0.9rem; display: none;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer class="site-footer">
-      <div class="site-footer-left">
-        <p>© 2026 Jays Stuff.</p>
-        <p>Site mostly coded by <a class="site-footer-link" href="https://1key.lol" target="_blank" rel="noopener noreferrer">1key</a>.</p>
-      </div>
-      <nav class="site-footer-center" aria-label="Legal">
-        <a class="site-footer-link site-footer-legal-link" href="/privacy">Privacy Policy</a>
-        <a class="site-footer-link site-footer-legal-link" href="/terms">Terms of Service</a>
-        <a class="site-footer-link site-footer-legal-link" href="/dmca">DMCA</a>
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a class="legal-brand" href="/">Jays Stuff</a>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/dmca">DMCA</a>
       </nav>
-      <div class="site-footer-right"></div>
-    </footer>
-  </div>
-  <div class="game-page" id="gamePage">
-    <div class="game-browser">
-      <div class="game-tabbar">
-        <div class="game-session-meta">
-          <span class="game-session-title" id="gameSessionTitle">Select a lesson</span>
-        </div>
-        <div class="game-toolbar">
-          <button class="btn refresh-btn" onclick="refreshGame()" title="Reload Game"><i
-              class="fas fa-rotate-right"></i></button>
-          <button class="btn" onclick="downloadCurrentGame()" title="Download Game"><i
-              class="fas fa-download"></i></button>
-          <button class="btn" onclick="toggleFullscreen()" title="Fullscreen Game"><i
-              class="fas fa-expand"></i></button>
-          <button class="btn" onclick="exitGameBrowser()" title="Exit Browser"><i class="fas fa-xmark"></i></button>
-        </div>
-      </div>
-      <div class="game-view-stack" id="gameViewStack"></div>
-    </div>
-  </div>
-  <button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
-  <div id="contextMenu">
-    <div class="context-menu-item" onclick="openSettings()"><i class="fas fa-cog"></i> <span>Settings</span> <span
-        class="menu-shortcut">Ctrl+Shift+S</span></div>
-    <div class="context-menu-item" onclick="window.location.reload()"><i class="fas fa-redo"></i> <span>Refresh</span>
-      <span class="menu-shortcut">F5</span></div>
-  </div>
-  <script src="scripts/starfield.js"></script>
-  <script src="js/games.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    function showStaticPopup() {
-      const popup = document.getElementById('staticPopup');
-      if (popup) {
-        popup.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        document.addEventListener('keydown', handleStaticPopupEscape);
-      }
-    }
-    function closeStaticPopup() {
-      const popup = document.getElementById('staticPopup');
-      if (popup) {
-        popup.style.display = 'none';
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', handleStaticPopupEscape);
-        localStorage.setItem('staticPopupShown', 'true');
-      }
-    }
-    function handleStaticPopupEscape(e) {
-      if (e.key === 'Escape') closeStaticPopup();
-    }
-    document.addEventListener('DOMContentLoaded', function () {
-      if (!localStorage.getItem('staticPopupShown')) {
-        setTimeout(showStaticPopup, 3500);
-      }
-    });
-    document.addEventListener('click', function (e) {
-      const popup = document.getElementById('staticPopup');
-      if (!popup || popup.style.display !== 'flex') return;
-      if (e.target.classList.contains('popup-overlay')) closeStaticPopup();
-    });
-  </script>
-<script src="js/music-player.js"></script>
-</body>
+    </header>
 
+    <main class="legal-card">
+      <p class="legal-eyebrow">Legal Disclosure</p>
+      <h1 class="legal-title">Terms of Service</h1>
+      <p class="legal-meta">Last updated: 3/21/2026</p>
+
+      <div class="legal-summary">
+        <p>These Terms of Service (the "Terms") govern your access to and use of Jays Stuff and all associated content, pages, support channels, and related services (collectively, the "Service"). By accessing or using the Service, you agree to be bound by these Terms.</p>
+      </div>
+
+      <section class="legal-section">
+        <h2>1. Eligibility and Acceptance</h2>
+        <p>You represent and warrant that you have the legal capacity to enter into these Terms and to comply with all applicable laws in connection with your use of the Service. If you do not agree to these Terms, you must not access or use the Service.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. Limited License</h2>
+        <p>Subject to your ongoing compliance with these Terms, we grant you a limited, revocable, non-exclusive, non-transferable license to access and use the Service for personal, informational, and non-commercial purposes unless we expressly state otherwise in writing.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. Prohibited Conduct</h2>
+        <p>You may not use the Service to violate law, infringe any intellectual property right, harass any person, transmit malware, scrape or extract data at scale, interfere with security or functionality, evade technical restrictions, upload unlawful material, or attempt unauthorized access to any system, account, or third-party resource associated with the Service.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. Third-Party Content, Analytics, and Advertising</h2>
+        <p>The Service may contain external links, embedded content, games, social channels, advertising technologies, and analytics services supplied by third parties. We may use Google Analytics for usage measurement and Adsterra for advertising and monetization. We do not control those third-party services and are not responsible for their content, privacy practices, uptime, business practices, or legal compliance.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Intellectual Property</h2>
+        <p>Except as otherwise stated, the Service layout, branding, text, compilations, and original site materials are owned by us or used under rights granted to us. Third-party games, media, brand assets, ads, and embedded content remain the property of their respective owners. No license is granted except the limited license expressly set out in these Terms.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. User Submissions and Communications</h2>
+        <p>If you submit a support request, Discord ticket, copyright complaint, counter-notice, or other communication, you represent that the information you provide is truthful, complete, and lawfully submitted by you. You further acknowledge that we may rely on those submissions for operational, moderation, and legal compliance purposes.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>7. DMCA Policy</h2>
+        <p>We maintain a separate DMCA policy available at <a href="/dmca">/dmca</a>. By using the Service, you acknowledge that alleged infringement notices, counter-notices, and related materials may be processed in accordance with that policy.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>8. Disclaimer of Warranties</h2>
+        <p>THE SERVICE IS PROVIDED ON AN "AS IS," "AS AVAILABLE," AND "WITH ALL FAULTS" BASIS TO THE FULLEST EXTENT PERMITTED BY LAW. WE DISCLAIM ALL REPRESENTATIONS AND WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, ACCURACY, COMPLETENESS, AND UNINTERRUPTED OR ERROR-FREE OPERATION.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>9. Limitation of Liability</h2>
+        <p>TO THE FULLEST EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, PUNITIVE, OR SIMILAR DAMAGES, OR FOR ANY LOSS OF DATA, REVENUE, PROFITS, GOODWILL, OR BUSINESS OPPORTUNITY, ARISING OUT OF OR RELATING TO THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+        <p>TO THE FULLEST EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ANY CLAIM ARISING OUT OF OR RELATING TO THE SERVICE SHALL NOT EXCEED ONE HUNDRED U.S. DOLLARS (US $100) OR THE AMOUNT YOU PAID TO US, IF ANY, IN THE TWELVE MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, WHICHEVER IS GREATER.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>10. Indemnification</h2>
+        <p>You agree to defend, indemnify, and hold harmless the Service operator and related persons from and against any claim, demand, proceeding, liability, damage, loss, cost, and expense (including reasonable attorneys' fees) arising out of or related to your use of the Service, your violation of these Terms, your infringement of any rights, or your unlawful or improper conduct.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>11. Suspension and Termination</h2>
+        <p>We may suspend, restrict, or terminate access to the Service, in whole or in part, at any time and for any reason or no stated reason, including for operational, security, legal, moderation, or business purposes, without prior notice where permitted by law.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>12. Changes to the Service or Terms</h2>
+        <p>We may modify, discontinue, or update the Service or these Terms at any time. Updated Terms become effective when posted at this location unless a later effective date is stated. Continued use after posting constitutes acceptance of the updated Terms.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>13. Contact</h2>
+        <p>Questions regarding these Terms should be submitted by opening a ticket in our official Discord server: <a href="https://discord.gg/pCGQ8vrKza" target="_blank" rel="noopener noreferrer">discord.gg/pCGQ8vrKza</a>.</p>
+      </section>
+
+      <p class="legal-note">These Terms are intended to operate to the fullest extent permitted by applicable law. If any provision is deemed unenforceable, the remaining provisions shall remain in effect to the maximum extent permitted.</p>
+    </main>
+  </div>
+</body>
 </html>
